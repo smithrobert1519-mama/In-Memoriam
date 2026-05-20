@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Memoriam — Robert Sparkles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Share+Tech+Mono&family=Raleway:wght@100;200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0812;
+    --bg-surface: #110e1a;
+    --bg-card: #16112a;
+    --purple-bright: #a855f7;
+    --purple-glow: #c084fc;
+    --text-primary: #e9d5ff;
+    --text-secondary: #a78bfa;
+    --text-muted: #6b5c8a;
+    --border: #2d1f4a;
+    --border-bright: #5b21b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text-primary); font-family: 'Cormorant Garamond', serif; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 0 0 4rem; }
+
+  .header-band { background: var(--bg); border-bottom: 1px solid var(--border-bright); text-align: center; padding: 2.5rem 2rem 2rem; }
+  .header-band::before { content: ''; display: block; width: 100%; height: 1px; background: var(--border-bright); margin-bottom: 1.5rem; }
+  .header-ticker { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 5px; color: var(--purple-bright); text-transform: uppercase; margin-bottom: 1rem; }
+  .gothic-title { font-family: 'Raleway', sans-serif; font-weight: 100; font-size: 56px; letter-spacing: 14px; line-height: 1.1; color: var(--purple-glow); margin-bottom: 0.5rem; text-transform: uppercase; }
+  .header-sub { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--text-muted); margin-top: 0.75rem; }
+
+  .soundtrack-band { background: var(--bg-card); border-bottom: 1px solid var(--border-bright); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .soundtrack-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
+  .soundtrack-title { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 2px; color: var(--text-primary); text-transform: uppercase; flex: 1; text-align: center; }
+  .soundtrack-link { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--purple-bright); text-decoration: none; border: 1px solid var(--border-bright); border-radius: 4px; padding: 5px 12px; text-transform: uppercase; white-space: nowrap; }
+  .soundtrack-link:hover { background: var(--bg-surface); }
+
+  .tombstone-section { background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 3rem 2rem; display: flex; justify-content: center; }
+  .tombstone { width: 280px; text-align: center; }
+  .tombstone-shape { background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 140px 140px 4px 4px; padding: 2.75rem 1.75rem 2rem; position: relative; }
+  .tombstone-shape::after { content: ''; display: block; width: 100%; height: 12px; background: var(--bg); border: 1px solid var(--border-bright); border-top: none; position: absolute; bottom: -13px; left: -1px; }
+  .tombstone-cross { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 6px; color: var(--purple-bright); margin-bottom: 0.75rem; }
+  .tombstone-name { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 26px; letter-spacing: 4px; color: var(--purple-glow); line-height: 1.3; margin-bottom: 0.2rem; text-transform: uppercase; }
+  .tombstone-subtitle { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 9px; letter-spacing: 4px; color: var(--text-muted); text-transform: uppercase; }
+  .tombstone-rule { width: 60%; height: 1px; background: var(--border-bright); margin: 0.9rem auto; }
+  .tombstone-dates { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 10px; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .tombstone-epitaph { font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 14px; font-style: italic; color: var(--text-secondary); line-height: 1.9; padding-top: 0.9rem; border-top: 1px solid var(--border); letter-spacing: 0.5px; }
+  .tombstone-footer { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 9px; letter-spacing: 3px; color: var(--purple-bright); margin-top: 1rem; text-transform: uppercase; }
+
+  .section { padding: 2.5rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .section:nth-child(even) { background: var(--bg-surface); }
+  .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .section-num { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--purple-bright); text-transform: uppercase; white-space: nowrap; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: var(--text-primary); line-height: 1; }
+  .section-rule { flex: 1; height: 1px; background: var(--border-bright); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--border-bright); }
+  .timeline-item { position: relative; margin-bottom: 1.75rem; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot { position: absolute; left: -2.4rem; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--purple-bright); border: 2px solid var(--bg); }
+  .timeline-date { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--purple-bright); text-transform: uppercase; margin-bottom: 0.25rem; }
+  .timeline-event { font-size: 17px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.2rem; }
+  .timeline-note { font-size: 15px; font-style: italic; color: var(--text-secondary); line-height: 1.6; }
+
+  .shame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .shame-card { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1rem; background: var(--bg-card); transition: border-color 0.2s; }
+  .shame-card:hover { border-color: var(--border-bright); }
+  .shame-title { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--purple-bright); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .shame-name { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.5rem; line-height: 1.3; }
+  .shame-quote { font-size: 14px; font-style: italic; color: var(--text-secondary); line-height: 1.5; }
+  .shame-verdict { margin-top: 0.6rem; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
+
+  .learnings-list { list-style: none; }
+  .learning-item { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .learning-item:last-child { border-bottom: none; }
+  .learning-num { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--purple-bright); min-width: 24px; padding-top: 3px; flex-shrink: 0; }
+  .learning-text { font-size: 16px; color: var(--text-primary); line-height: 1.6; }
+  .learning-aside { font-size: 14px; font-style: italic; color: var(--text-secondary); margin-top: 0.3rem; line-height: 1.5; }
+
+  .farewell-block { border-left: 2px solid var(--purple-bright); padding: 1.75rem 1.75rem; background: var(--bg-card); border-radius: 0 12px 12px 0; }
+  .farewell-text { font-size: 18px; line-height: 1.9; font-style: italic; color: var(--text-primary); margin-bottom: 1.4rem; }
+  .farewell-divider { width: 40px; height: 1px; background: var(--purple-bright); opacity: 0.5; margin: 1.5rem 0; }
+  .farewell-sig { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+
+  .footer-band { background: var(--bg-surface); border-top: 1px solid var(--border-bright); color: var(--text-muted); text-align: center; padding: 2rem; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header-band">
+    <p class="header-ticker">✦ memorial transmission ✦ initiated ✦</p>
+    <p class="gothic-title">In Memoriam</p>
+    <p class="header-sub">A memorial for the years, dignity &amp; lunch breaks lost</p>
+  </div>
+
+  <div class="soundtrack-band">
+    <span class="soundtrack-label">&#9834; Soundtrack</span>
+    <span class="soundtrack-title">In Memoriam — Original Score</span>
+    <a class="soundtrack-link" href="https://suno.com/s/cbQ6dckORBWCScEp" target="_blank">&#9654; Play on Suno</a>
+  </div>
+
+  <div class="tombstone-section">
+    <div class="tombstone">
+      <div class="tombstone-shape">
+        <p class="tombstone-cross">✦ ✦ ✦</p>
+        <p class="tombstone-name">Robert Sparkles</p>
+        <p class="tombstone-subtitle">Fly-Over Minnesota</p>
+        <div class="tombstone-rule"></div>
+        <p class="tombstone-dates">Aug. 2022 ✦ Jun. 2026</p>
+        <p class="tombstone-dates" style="margin-top:0.3rem; font-size:9px; letter-spacing:2px;">Front Desk · Operations · Everything Else</p>
+        <div class="tombstone-rule"></div>
+        <p class="tombstone-epitaph">Here lies the warmth, the wit, the curls —<br>the energy they never deserved,<br>and the one who finally knew it.</p>
+        <p class="tombstone-footer" style="margin-top:1.25rem;">Gone, not forgotten — finally free</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">I</span>
+      <h2 class="section-title">Timeline of Survival</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Aug. 2022 — Day One</p>
+        <p class="timeline-event">Welcome to the Team</p>
+        <p class="timeline-note">On the very first day, it was established that Tuesday lunch was not for me. Upon finishing eating, I was to collect plates and serve colleagues. Before the afternoon was over, the pattern was also established: I would be ignored. Not occasionally. Structurally. A lack of DEI and basic personal accountability set the tone before the ink on the paperwork was dry. The welcome mat was decorative. The invisibility was not.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">First Year</p>
+        <p class="timeline-event">Performance Feedback Received</p>
+        <p class="timeline-note">Formal feedback: laughter is not to occur in the office. Remaining calm under pressure is disrespectful, as it makes others feel their urgency is unimportant. This mentality would set the stage for everything that followed — a workplace where only ideas originating from leadership were considered valid, despite leadership demonstrating, repeatedly, that they had little idea how to effectively manage one.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Second Year</p>
+        <p class="timeline-event">Progress Report: Mixed</p>
+        <p class="timeline-note">Joy remained prohibited. Efficiency still looked suspicious. People who genuinely cared about the organization — who showed up, spoke up, and tried to build something real — got let go. DEI conversations started, briefly flickered, and were quietly extinguished. Some surface progress was made, sure. But the subtext was always clear: being a minority here is fine, as long as you conform and perform to the majority's preferences. And once I leave, the office will go back to being exactly what it always wanted to be. Nobody will notice. Nobody will say it out loud. But everyone will know.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Third Year</p>
+        <p class="timeline-event">Absorbed the Roles of Two People</p>
+        <p class="timeline-note">Took on the responsibilities previously held by Antonio and Craig. Directly supported most of the office. Was not acknowledged by most of the office — and to be clear, not acknowledged means fully looked past. Not spoken to. Not greeted. Not seen. An invisible infrastructure holding up a building that pretended it stood on its own.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Jun. 2026</p>
+        <p class="timeline-event">The Two Weeks Begin</p>
+        <p class="timeline-note">A quiet email. A deep exhale. A LinkedIn profile updated at last. Somewhere in this building, a TV input will go unchanged for three weeks. A Zoom call will fail to launch and no one will know why. A toilet will go unflushed because apparently that too required one specific person. The snacks will run out and remain out. The conference room will be booked and the technology in it will simply not work, and everyone will stand around it like it's a monolith they've never encountered before. The plates will stack. The M&Ms will be gone. The bridge is out. Good luck out there. Genuinely. You are going to need every bit of it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">II</span>
+      <h2 class="section-title">Hall of Shame</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="shame-grid">
+      <div class="shame-card">
+        <p class="shame-title">The Visionary</p>
+        <p class="shame-name">The Greatest Diva in the Universe</p>
+        <p class="shame-quote">Presented a grand vision. Received a fully realized version of that vision. Responded: "That's not what I wanted. Figure it out." The vision, it turns out, only existed in real-time as a feeling.</p>
+        <p class="shame-verdict">Specialty: ideas that exist only in hindsight</p>
+      </div>
+      <div class="shame-card">
+        <p class="shame-title">The Executive Diva</p>
+        <p class="shame-name">The Braiding Bully</p>
+        <p class="shame-quote">Braids hair for family. Spreads rumors about everyone else. With nothing to actually show for the role, the strategy was to push people down to stay above them. "Executive Operations" is a title, not a track record. Womp womp.</p>
+        <p class="shame-verdict">Specialty: rumors as a career ladder</p>
+      </div>
+      <div class="shame-card">
+        <p class="shame-title">The Askers</p>
+        <p class="shame-name">People Who Skip Their Own Brain</p>
+        <p class="shame-quote">Why consult your own judgment, training, or common sense when you can just ask Robert? Questions arrived before any attempt at independent thought. Womp womp.</p>
+        <p class="shame-verdict">Specialty: outsourcing cognition. Womp womp.</p>
+      </div>
+      <div class="shame-card">
+        <p class="shame-title">The CFO</p>
+        <p class="shame-name">The Grumpy Old Diva With a Budget</p>
+        <p class="shame-quote">Chose cheap labor over actual solutions every time. Freely commented on staff bodies, eating habits, and personal choices. The workplace was her venue, the staff were her audience, and HR was apparently just a vibe.</p>
+        <p class="shame-verdict">Specialty: budget cuts and zero boundaries</p>
+      </div>
+      <div class="shame-card">
+        <p class="shame-title">The Peers</p>
+        <p class="shame-name">Fully Grown Adults</p>
+        <p class="shame-quote">Left messes, skipped flushes, couldn't set up a Zoom call, approached a computer like it had personally wronged them, and found changing the TV input completely insurmountable. Womp womp.</p>
+        <p class="shame-verdict">Specialty: outsourcing basic existence</p>
+      </div>
+      <div class="shame-card">
+        <p class="shame-title">The Leaders</p>
+        <p class="shame-name">The Closed Door Caucus</p>
+        <p class="shame-quote">Met behind closed doors. Emerged with energy best described as "we discussed it." Decisions were made in there, allegedly. The org felt none of them. The vibe in those rooms? Unknown. The output? Also unknown. Womp womp.</p>
+        <p class="shame-verdict">Specialty: confidential irrelevance</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <h2 class="section-title">Things I Learned</h2>
+      <span class="section-rule"></span>
+    </div>
+    <ul class="learnings-list">
+      <li class="learning-item">
+        <span class="learning-num">01.</span>
+        <div>
+          <p class="learning-text">"We're a family here" is a conditional offer.</p>
+          <p class="learning-aside">If you're not family, you're staff. Comply, serve, and don't mistake proximity for belonging.</p>
+        </div>
+      </li>
+      <li class="learning-item">
+        <span class="learning-num">02.</span>
+        <div>
+          <p class="learning-text">Trace feedback to its source before you let it change how you work.</p>
+          <p class="learning-aside">Years of telephone taught me that most "feedback" is just someone's personal preference wearing a policy costume. Opinion is not direction. Someone's discomfort is not a standard.</p>
+        </div>
+      </li>
+      <li class="learning-item">
+        <span class="learning-num">03.</span>
+        <div>
+          <p class="learning-text">Other people's inability to see you is not a verdict on your value.</p>
+          <p class="learning-aside">Being unseen is not the same as being unimportant. I greeted people from inches away who looked through me, covered roles no one acknowledged, and showed up every Friday to babysit. Their blindness was their failure, not mine.</p>
+        </div>
+      </li>
+      <li class="learning-item">
+        <span class="learning-num">04.</span>
+        <div>
+          <p class="learning-text">The job you accepted and the job you end up doing are rarely the same document.</p>
+          <p class="learning-aside">When the role is pitched as one thing and quietly becomes three, that's not growth — that's expansion without compensation. Additional responsibilities added without additional pay is not an opportunity. It's a transaction where only one side is paying.</p>
+        </div>
+      </li>
+      <li class="learning-item">
+        <span class="learning-num">05.</span>
+        <div>
+          <p class="learning-text">Invest in infrastructure. People are not planks.</p>
+          <p class="learning-aside">A team that stretches one person across every bridge and then wonders why things break hasn't solved a problem — it's just deferred one. Buying a new plank is not a bridge strategy.</p>
+        </div>
+      </li>
+      <li class="learning-item">
+        <span class="learning-num">06.</span>
+        <div>
+          <p class="learning-text">I arrived qualified and capable. That was never the issue.</p>
+          <p class="learning-aside">The real work became learning to survive — moving targets, feedback that shifted with someone's mood, personal opinions dressed as professional assessments. I showed up ready to do the job. What I had to learn was how to stay standing while the ground kept moving. I leave having done both. Just happier.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <h2 class="section-title">Farewell Message</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="farewell-block">
+      <p class="farewell-text">From the beginning, I was reduced to a word: "maid." Leadership decided that was who I was, and once that decision was made, everyone took the cue — peers included. The title was never on a business card, but it was understood. Stock the snacks. Clear the plates. Don't take up too much space. I did it with grace, because that is who I am — not because it was ever appropriate.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">I spent years at the front desk greeting people who looked straight through me. Then my role expanded — and kept expanding. I became the bridge between teams that couldn't be bothered to cross toward each other. Stretched across every department, holding connections together that no one else wanted to maintain, supporting the whole org while remaining invisible to most of it. Like any bridge used that way, I was never invested in — just relied upon. A warmer silence, at best. I smiled anyway, because that too is who I am.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">Tuesday lunch became a recurring comedy. Too much food. Not enough food. Too early. Too late. The ops team fielded every contradictory note while the same people who refused to read a calendar or provide real forecasting submitted feedback like food critics at a restaurant they'd chosen to eat at for free. You're welcome, by the way.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">Teling said the quiet part out loud, and I have to give her that. Pay lower, promise something greater, keep the employee in place. It worked. She got six more months out of me on the promise of a raise that arrived as a rounding error and a bonus that never came. Genuinely impressive. Evil, but impressive. Good for her.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">I watched people who actually cared — who showed up for Nextworld's foundations, for its teams, for what it could be — get let go because leadership finds accountability inconvenient. You cannot steward a company's future while refusing to be human inside it. That's not stewardship. That's just keeping yourself comfortable and calling it vision.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">The cultural practices and DEI work meant something to me. I believe I was one of the only people who genuinely tried to live them — to make this place feel like somewhere people could breathe. But DEI conversations here were really just conversations about basic human empathy, and even that was a stretch for some. I heard "we just need to treat them as people" spoken out loud, in a room I was sitting in, as one of three gay people in the office — soon to be one. So I stocked the M&Ms, kept my head down, and found my peace where I could.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">This place makes me sad — not for myself, but for the people in it who genuinely believe that treating others the way they do earns them some kind of status. It doesn't. Not in any room, in any context, by any measure. I've taken away a clear picture of who I want to be and what I want from a human experience — and it looks nothing like what I witnessed here. I pity them. Sincerely, and without malice.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">And yet — I am grateful. Not despite what happened here, but partly because of it. A lot of my growth came from survival and necessity, forged in the fire of moving targets and bad faith feedback. But it's their fault, really. Their fault I became more empathetic, more certain of my own worth. Their fault I leave as a kind-hearted baddie with the curls, the height, and the heart to prove it. They built the pressure that made the diamond. I'll take it.</p>
+      <div class="farewell-divider"></div>
+      <p class="farewell-text">I leave grateful for what I built, fully aware of what was taken, and unbothered about what comes next. Nextworld will either decide to grow — really grow — or it will stay exactly as it is, rotating the same shortcomings through new org charts. That is no longer my problem to solve.</p>
+      <p class="farewell-sig">— Robert Sparkles, Fly-Over Minnesota ✦ Front Desk, Operations, Everything Else</p>
+    </div>
+  </div>
+
+  <div class="footer-band">
+    <p>Est. Aug. 2022 ✦ Liberated Jun. 2026</p>
+    <p style="margin-top:0.5rem; font-size:9px; letter-spacing:2px; opacity:0.6;">No severance was harmed in the making of this memorial</p>
+  </div>
+
+</div>
+</body>
+</html>
